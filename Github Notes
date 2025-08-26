@@ -68,3 +68,51 @@ Then:
 git add .gitignore
 git commit -m "Add .gitignore to avoid uploading large/private folders"
 git push
+
+
+
+
+🟢 Step-by-Step: Editing an Uploaded File
+1. Edit the file locally
+
+Open Code/script1.R in RStudio editor.
+
+Make your changes and save the file (Ctrl+S or Cmd+S).
+
+2. Stage the edited file
+
+In your RStudio terminal, run:
+
+git add Code/script1.R
+
+
+(You can add multiple edited files at once: git add Code/script1.R Code/utils/helper1.R)
+
+3. Commit the changes
+
+Give a short message about what you changed:
+
+git commit -m "Fix bug in data cleaning step of script1.R"
+
+4. Push to GitHub
+
+Send the updated file to your GitHub repo:
+
+git push
+
+✅ Result
+
+Now your GitHub repo will show the new version of script1.R.
+GitHub also keeps the old version in history — so you can always go back.
+
+📝 Extra Notes
+
+If you edit multiple files and want to commit all of them in one go:
+
+git add .
+git commit -m "Update analysis scripts"
+git push
+
+
+If you make a mistake and want to undo or remove a commit, Git can handle that too (I can show you git restore / git reset when needed).
+
