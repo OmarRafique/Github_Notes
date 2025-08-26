@@ -1,0 +1,70 @@
+🧭 Goal:
+
+Push only selected files from this folder:
+
+/proj/regeps/regep00/studies/COPDGene/analyses/reora/EWAS2025/Code/
+
+
+into this GitHub repo:
+
+https://changit.bwh.harvard.edu/reora/EWAS.git
+
+✅ Step-by-Step Guide
+🟢 Step 1: Open terminal and go to the EWAS2025 directory
+cd /proj/regeps/regep00/studies/COPDGene/analyses/reora/EWAS2025
+
+🔧 Step 2: Initialize git (if not done already)
+git init
+
+📁 Step 3: Add only the Code folder structure (not all files)
+
+If you only want the folder and selected files, just add the files you want. For example:
+
+git add Code/script1.R
+git add Code/utils/helper_functions.R
+
+
+You can also just copy-paste the full path to the exact files you want to include.
+
+✍️ Step 4: Commit your selected files
+git commit -m "Add selected files from Code folder"
+
+🌐 Step 5: Add GitHub remote
+
+If not already done:
+
+git remote add origin https://changit.bwh.harvard.edu/reora/EWAS.git
+
+
+If already added, you'll get a message saying it exists — that’s fine.
+
+🌳 Step 6: Set branch and push
+git branch -M main
+git push -u origin main
+
+✅ Done!
+
+Your GitHub repo will now show:
+
+Code/
+ ├── script1.R
+ └── utils/
+      └── helper_functions.R
+
+
+Nothing else (like base_data/ or EWAS_Ancestry/) will be uploaded.
+
+🧹 Optional: Add a .gitignore file
+
+To prevent accidental additions of other folders, you can add a .gitignore:
+
+echo "base_data/" >> .gitignore
+echo "EWAS_Ancestry/" >> .gitignore
+echo "*.csv" >> .gitignore
+
+
+Then:
+
+git add .gitignore
+git commit -m "Add .gitignore to avoid uploading large/private folders"
+git push
